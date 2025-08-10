@@ -1,47 +1,49 @@
-# ScratchPad
+# ScratchPad (macOS Menu Bar)
 
-A minimal SwiftUI/Xcode scratch pad project you can open and run locally to experiment with Swift code and UI.
+A tiny SwiftUI menu bar app for macOS. An icon appears in the menu bar; click it to open a small scratch pad window that stays on top.
 
 ## Requirements
 
-- Xcode 15 or newer (recommended)
+- Xcode 15 or newer
 - macOS 14+ (Sonoma) or newer
 - Swift 5.9+
 
-## Getting Started
+## Install and Run on another Mac
 
-1. Clone the repository
+1. Install Xcode from the Mac App Store.
+2. Clone the repository:
    ```bash
-   git clone <your-fork-or-repo-url>
+   git clone <your-repo-url>
    cd ScratchPad
    ```
-2. Open the project in Xcode
+3. Open the project in Xcode:
    - Open `ScratchPad.xcodeproj`.
-3. Select the scheme `ScratchPad`.
-4. Choose a run destination:
-   - iOS: pick an iPhone simulator (e.g., iPhone 15) and press Run (⌘R).
-   - macOS: choose "My Mac" if the target is set up for macOS and press Run (⌘R).
+4. Select the scheme `ScratchPad`.
+5. Set the run destination to `My Mac`.
+6. Press Run (⌘R).
+   - The app will build and launch.
+   - An icon appears in the top-right menu bar; click it to toggle the scratch pad.
 
-## Code Signing (if building for iOS)
+## Optional: Install the app into /Applications (local)
 
-- In Xcode, open `Signing & Capabilities` for the `ScratchPad` target.
-- Set your team and ensure a valid bundle identifier for your environment.
+If you want to run the app outside Xcode on your machine:
 
-## Running Tests
-
-- In Xcode: Product → Test (⌘U).
-- Or from terminal:
-  ```bash
-  xcodebuild -project ScratchPad.xcodeproj -scheme ScratchPad -destination 'platform=iOS Simulator,name=iPhone 15' test
-  ```
+1. In Xcode, select the `ScratchPad` target → `Signing & Capabilities`.
+   - Set `Team` to your Apple ID/team.
+   - Ensure the `Bundle Identifier` is unique (e.g., `com.yourname.ScratchPad`).
+2. Product → Archive.
+3. In the Organizer, choose `Distribute App` → `Development` and export the `.app`.
+4. Drag the exported `.app` to `/Applications`.
+   - On first launch, if macOS warns about an unidentified developer, right-click the app → `Open`, then confirm.
 
 ## Build from Terminal (optional)
 
 ```bash
-xcodebuild -project ScratchPad.xcodeproj -scheme ScratchPad -destination 'platform=iOS Simulator,name=iPhone 15' build
+xcodebuild -project ScratchPad.xcodeproj -scheme ScratchPad -destination 'platform=macOS' build
 ```
 
 ## Notes
 
-- User-specific Xcode files (e.g., `xcuserdata`, `DerivedData`) are ignored via `.gitignore` and are not part of version control.
-- If you create additional local files for experimentation, consider adding them to `.gitignore` if they should not be shared.
+- This project is macOS-only. iOS-related instructions have been removed.
+- User-specific Xcode files (e.g., `xcuserdata`, `DerivedData`) are ignored via `.gitignore` and not tracked.
+- If you modify signing settings or the bundle identifier, teammates will need their own values.
