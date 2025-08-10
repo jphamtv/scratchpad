@@ -44,6 +44,4 @@ xcodebuild -project ScratchPad.xcodeproj -scheme ScratchPad -destination 'platfo
 
 ## Notes
 
-- This project is macOS-only. iOS-related instructions have been removed.
-- User-specific Xcode files (e.g., `xcuserdata`, `DerivedData`) are ignored via `.gitignore` and not tracked.
-- If you modify signing settings or the bundle identifier, teammates will need their own values.
+- This project is macOS-only. 
